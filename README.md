@@ -2,6 +2,19 @@
 
 End-to-end customer churn project: SQL data cleaning and views, Power BI dashboards and a Python Random Forest model that predicts which new customers are likely to leave.
 
+## Dashboard preview
+
+### Summary page
+![Summary page](images/summary_page.png)
+
+### Churn Prediction page
+![Churn Prediction page](images/churn_prediction_page.png)
+
+### Churn reason tooltip
+![Churn reason tooltip](images/churn_reason_tooltip.png)
+
+**Navigation:** the black **Summary** and **Churn Prediction** rectangles in the top-right corner of each page are page-navigation buttons. Click one to jump to that page.
+
 ## Key results
 | Metric | Value |
 |---|---|
@@ -16,7 +29,7 @@ End-to-end customer churn project: SQL data cleaning and views, Power BI dashboa
 ## Project flow
 1. **SQL Server** - explore the raw table, check nulls, replace missing values and load a clean `prod_Churn` table, then create two views: `vw_ChurnData` (Churned / Stayed) and `vw_JoinData` (Joined).
 2. **Python** - label-encode the categorical fields, train a Random Forest on `vw_ChurnData`, then predict churn for the customers in `vw_JoinData` and save them to `Predictions.csv`.
-3. **Power BI** - a Summary page (demographics, contract, payment method, services, churn reasons) and a Churn Prediction page showing the predicted churners.
+3. **Power BI** - a Summary page (demographics, contract, payment method, services, churn reasons) and a Churn Prediction page showing the predicted churners. The black page buttons (Summary / Churn Prediction) are clickable navigation buttons.
 
 ## Repository structure
 ```
@@ -24,6 +37,7 @@ sql/       01_exploratory_analysis.sql, 02_null_check.sql,
            03_clean_and_load_prod_churn.sql, 04_create_views.sql
 python/    churn_model.py
 powerbi/   churn_analysis.pbix
+images/    dashboard screenshots
 data/      Customer_Data.csv, Prediction_Data.xlsx, Predictions.csv
 ```
 
