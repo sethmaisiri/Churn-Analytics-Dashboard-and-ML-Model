@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Data files are not committed - add your own copy locally
+data/
+*.xlsx
+*.csv
