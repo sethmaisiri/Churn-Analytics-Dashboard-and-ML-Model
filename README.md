@@ -24,12 +24,13 @@ sql/       01_exploratory_analysis.sql, 02_null_check.sql,
            03_clean_and_load_prod_churn.sql, 04_create_views.sql
 python/    churn_model.py
 powerbi/   churn_analysis.pbix
+data/      Customer_Data.csv, Prediction_Data.xlsx, Predictions.csv
 ```
 
 ## How to run
 1. Run the SQL scripts in order in SQL Server to create `prod_Churn`, `vw_ChurnData` and `vw_JoinData`.
 2. Export the two views to `Prediction_Data.xlsx` (sheets `vw_ChurnData` and `vw_JoinData`).
-3. Update the file paths at the top of `python/churn_model.py`, then run it:
+3. Update the file paths at the top (the Excel file is in `data/`) of `python/churn_model.py`, then run it:
    ```
    pip install pandas numpy matplotlib seaborn scikit-learn joblib openpyxl
    python python/churn_model.py
@@ -39,7 +40,7 @@ powerbi/   churn_analysis.pbix
 ## Notes
 - The model catches about 65% of customers who really churn, so some churners are missed.
 - Results can differ by a few customers between scikit-learn versions.
-- Data files are not included in this repository.
+- `Customer_Data.csv` is the raw data, `Prediction_Data.xlsx` holds the two views used by the model, and `Predictions.csv` is the model output (customers predicted to churn).
 
 ## Tools
 SQL Server, Python (pandas, scikit-learn), Power BI, DAX, Power Query
